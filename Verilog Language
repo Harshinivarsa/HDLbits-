@@ -1,0 +1,65 @@
+
+// Simple Wire
+module top_module( input in, output out );
+assign out = in;
+endmodule
+
+//Four Wire
+module top_module( 
+    input a,b,c,
+    output w,x,y,z );
+    assign w=a;
+        assign x=b;
+            assign y=b;
+                assign z=c;
+
+endmodule
+
+//Inverter
+module top_module( input in, output out );
+assign out = ~in;
+endmodule
+
+//AND
+module top_module( 
+    input a, 
+    input b, 
+    output out );
+    assign out = a&b;
+
+//Declaring Wires
+`default_nettype none
+module top_module(
+    input a,
+    input b,
+    input c,
+    input d,
+    output out,
+    output out_n   ); 
+    
+wire x,y;
+    assign x=a&b;
+    assign y=c&d;
+    assign out= x|y;
+    assign out_n=~(out);
+endmodule
+
+//7458 Chip- Basically TTL logic
+module top_module ( 
+    input p1a, p1b, p1c, p1d, p1e, p1f,
+    output p1y,
+    input p2a, p2b, p2c, p2d,
+    output p2y );
+wire a,b,c,d;
+    assign a= p2a&p2b;
+    assign b= p2c&p2d;
+    assign c=p1a&p1b&p1c;
+    assign d=p1d&p1e&p1f;
+    assign p2y=a|b;
+    assign p1y=c|d;
+
+endmodule
+
+
+
+endmodule
